@@ -1,6 +1,6 @@
 # k-locale-names
 
-K1313 · 姓名顺序规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1313 · 姓名顺序规则 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 人名姓氏与名字区域排序引擎，按东亚（姓前无空格）与西方（名前带空格）规则拼接完整显示名。
 
@@ -11,7 +11,7 @@ K1313 · 姓名顺序规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import locale_names;`：
 
 ```sh
-k add kense-labs/k-locale-names --version "^0.1.0"
+k add kense-labs/k-locale-names --version "^0.1.1"
 k lock
 k audit
 ```
