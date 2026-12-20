@@ -11,5 +11,8 @@ fn main() {
 
     let en = locale_names::order_name(0, "Ada", "Lovelace");
     assert(en.ok && !en.surname_first && en.full_name[..] == "Ada Lovelace");
+    assert(locale_names::names_diagnostic(0) == "ok");
+    assert(locale_names::names_diagnostic(1) == "invalid_name_or_locale");
+    assert(locale_names::names_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
