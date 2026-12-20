@@ -1,7 +1,7 @@
 namespace locale_names;
 
 import std;
-import .internal.core;
+import .internal.locale_names_core;
 
 struct OrderedName {
     ok:            bool     = false,
@@ -21,7 +21,7 @@ fn order_name(locale_id: i64, given: const u8[:], family: const u8[:]) -> Ordere
     if locale_id < 0 || locale_id > 2 || given.len == 0 || family.len == 0 || given.len + family.len + 1 > 63 {
         return OrderedName { ok: false, rc: 1, .. };
     }
-    let surname_first = core::is_surname_first(locale_id);
+    let surname_first = locale_names_core::is_surname_first(locale_id);
     var out: u8[>..] = [];
     if surname_first {
         out.append(family);
