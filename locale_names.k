@@ -10,14 +10,14 @@ struct OrderedName {
     full_name:     u8[..63] = "",
 }
 
-fn names_diagnostic(rc: i64) -> const u8[:] {
+inline fn names_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_name_or_locale"; }
     return "unknown_error";
 }
 
 // locale_id: 0=en, 1=zh, 2=ja
-fn order_name(locale_id: i64, given: const u8[:], family: const u8[:]) -> OrderedName {
+inline fn order_name(locale_id: i64, given: const u8[:], family: const u8[:]) -> OrderedName {
     if locale_id < 0 || locale_id > 2 || given.len == 0 || family.len == 0 || given.len + family.len + 1 > 63 {
         return OrderedName { ok: false, rc: 1, .. };
     }
